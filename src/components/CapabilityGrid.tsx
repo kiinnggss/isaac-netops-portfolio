@@ -27,8 +27,8 @@ interface CapabilityGridProps {
   activeTargets: Set<string>;
 }
 
-function CapabilityIcon({ icon }: { icon: CapabilityIconKey }) {
-  const props = { className: "h-5 w-5 text-[#E05A2B]" };
+function CapabilityIcon({ icon, color }: { icon: CapabilityIconKey; color: string }) {
+  const props = { className: "h-5 w-5", style: { color } };
   switch (icon) {
     case "switch":
       return <Network {...props} />;
@@ -110,15 +110,14 @@ export default function CapabilityGrid({
                   transition={{ duration: 0.28 }}
                   className="flex h-full flex-col justify-between"
                 >
-                  {/* Rounded app-style icon tile in deep orange */}
+                  {/* Rounded app-style icon tile with distinct per-capability color */}
                   <div
-                    className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E05A2B]/30 bg-[#140905] transition-all duration-200 group-hover:scale-[1.04] group-hover:border-[#E05A2B]/65"
+                    className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/12 bg-[#0c0c0c] transition-transform duration-200 group-hover:scale-[1.04]"
                     style={{
-                      boxShadow:
-                        "inset 0 1px 0 0 rgba(255,255,255,0.08), 0 0 24px -10px rgba(224,90,43,0.65)",
+                      boxShadow: `inset 0 1px 0 0 rgba(255,255,255,0.08), 0 0 24px -10px ${cap.accent}`,
                     }}
                   >
-                    <CapabilityIcon icon={cap.icon} />
+                    <CapabilityIcon icon={cap.icon} color={cap.accent} />
                   </div>
 
                   {/* Muted title + action CTA */}
@@ -190,8 +189,13 @@ export default function CapabilityGrid({
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E05A2B]/35 bg-[#140905]">
-                    <CapabilityIcon icon={selected.icon} />
+                  <div
+                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/12 bg-black"
+                    style={{
+                      boxShadow: `0 0 20px -8px ${selected.accent}`,
+                    }}
+                  >
+                    <CapabilityIcon icon={selected.icon} color={selected.accent} />
                   </div>
                   <div>
                     <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[#E05A2B]">
@@ -223,7 +227,10 @@ export default function CapabilityGrid({
                 <ul className="space-y-1.5 text-[13px] text-neutral-300">
                   {selected.specs.map((spec) => (
                     <li key={spec} className="flex items-start gap-2">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E05A2B]" />
+                      <span
+                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
+                        style={{ backgroundColor: selected.accent }}
+                      />
                       <span>{spec}</span>
                     </li>
                   ))}
