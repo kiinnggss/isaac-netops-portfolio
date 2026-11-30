@@ -70,7 +70,7 @@ export const PROFILE = {
   role: "Hardware & Network Infrastructure Engineer",
   location: "Lagos / Ogun State, Nigeria",
   email: "isaacgbodimowo@gmail.com",
-  phone: "+234 816 714 8326",
+  phone: "09054839629",
   github: "https://github.com/kiinnggss",
   softwarePortfolio: "https://kiinnggss.github.io/isaac-portfolio/",
   resumePath: "./Gbodimowo_Isaac_Resume.pdf",
