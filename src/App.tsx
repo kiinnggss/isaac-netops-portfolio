@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import AgentBlock from "./components/AgentBlock";
 import AgenticBuildLayer, {
+  AGENTS,
   type AgentAssignments,
 } from "./components/AgenticBuildLayer";
 import CapabilityGrid from "./components/CapabilityGrid";
@@ -17,162 +18,67 @@ import ExperienceAndProjects from "./components/ExperienceAndProjects";
 import InfrastructureLab from "./components/InfrastructureLab";
 import { PROFILE } from "./data/portfolioData";
 
-interface BuildWave {
-  delayMs: number;
-  label: string;
-  targets: string[];
-  assignments: AgentAssignments;
-}
+const ALL_TARGETS = [
+  "navbar",
+  "hero",
+  "cap-0",
+  "cap-1",
+  "cap-2",
+  "cap-3",
+  "cap-4",
+  "cap-5",
+  "cap-6",
+  "cap-7",
+  "endpoint-bar",
+  "lab-header",
+  "lab-topology",
+  "lab-inspector",
+  "exp-header",
+  "exp-0",
+  "exp-1",
+  "exp-2",
+  "exp-3",
+  "certifications",
+  "proj-header",
+  "proj-0",
+  "proj-1",
+  "proj-2",
+  "proj-3",
+  "faq-header",
+  "faq-list",
+  "contact-card",
+] as const;
 
-type SectionKey = "top" | "lab" | "experience" | "projects" | "faq" | "contact";
-
-const SECTION_WAVES: Record<SectionKey, BuildWave[]> = {
-  top: [
-    {
-      delayMs: 120,
-      label: "Mounting navbar & hero...",
-      targets: ["navbar", "hero"],
-      assignments: {
-        "net-agent": { targetId: "navbar", rx: 0.25, ry: 0.5 },
-        "hw-diag": { targetId: "hero", rx: 0.42, ry: 0.5 },
-      },
-    },
-    {
-      delayMs: 680,
-      label: "Assembling switching & RF tiles...",
-      targets: ["cap-0", "cap-1", "cap-2", "cap-3"],
-      assignments: {
-        "net-agent": { targetId: "cap-0", rx: 0.45, ry: 0.5 },
-        "hw-diag": { targetId: "cap-1", rx: 0.48, ry: 0.5 },
-        "topo-bot": { targetId: "cap-2", rx: 0.52, ry: 0.5 },
-        "cable-ops": { targetId: "cap-3", rx: 0.55, ry: 0.5 },
-      },
-    },
-    {
-      delayMs: 1320,
-      label: "Mounting hardware & ACL specs...",
-      targets: ["cap-4", "cap-5", "cap-6", "cap-7"],
-      assignments: {
-        "net-agent": { targetId: "cap-4", rx: 0.44, ry: 0.52 },
-        "hw-diag": { targetId: "cap-5", rx: 0.5, ry: 0.5 },
-        "topo-bot": { targetId: "cap-6", rx: 0.48, ry: 0.5 },
-        "cable-ops": { targetId: "cap-7", rx: 0.56, ry: 0.52 },
-      },
-    },
-    {
-      delayMs: 1940,
-      label: "Wiring contact endpoint bar...",
-      targets: ["endpoint-bar"],
-      assignments: {
-        "net-agent": { targetId: "endpoint-bar", rx: 0.28, ry: 0.5 },
-        "cable-ops": { targetId: "endpoint-bar", rx: 0.84, ry: 0.5 },
-      },
-    },
-  ],
-  lab: [
-    {
-      delayMs: 80,
-      label: "Mounting lab heading...",
-      targets: ["lab-header"],
-      assignments: {
-        "net-agent": { targetId: "lab-header", rx: 0.4, ry: 0.45 },
-      },
-    },
-    {
-      delayMs: 460,
-      label: "Wiring Cisco HSRP topology & inspector...",
-      targets: ["lab-topology", "lab-inspector"],
-      assignments: {
-        "topo-bot": { targetId: "lab-topology", rx: 0.48, ry: 0.44 },
-        "hw-diag": { targetId: "lab-inspector", rx: 0.52, ry: 0.42 },
-      },
-    },
-  ],
-  experience: [
-    {
-      delayMs: 80,
-      label: "Mounting experience section...",
-      targets: ["exp-header"],
-      assignments: {
-        "net-agent": { targetId: "exp-header", rx: 0.35, ry: 0.5 },
-      },
-    },
-    {
-      delayMs: 440,
-      label: "Populating NYSC & instruction roles...",
-      targets: ["exp-0", "exp-1"],
-      assignments: {
-        "cable-ops": { targetId: "exp-0", rx: 0.42, ry: 0.45 },
-        "hw-diag": { targetId: "exp-1", rx: 0.56, ry: 0.45 },
-      },
-    },
-    {
-      delayMs: 920,
-      label: "Populating internship & B.Sc. record...",
-      targets: ["exp-2", "exp-3"],
-      assignments: {
-        "topo-bot": { targetId: "exp-2", rx: 0.45, ry: 0.45 },
-        "net-agent": { targetId: "exp-3", rx: 0.55, ry: 0.45 },
-      },
-    },
-    {
-      delayMs: 1380,
-      label: "Verifying CompTIA A+ & CCNA certs...",
-      targets: ["certifications"],
-      assignments: {
-        "hw-diag": { targetId: "certifications", rx: 0.25, ry: 0.5 },
-        "topo-bot": { targetId: "certifications", rx: 0.72, ry: 0.5 },
-      },
-    },
-  ],
-  projects: [
-    {
-      delayMs: 80,
-      label: "Mounting networking labs...",
-      targets: ["proj-header"],
-      assignments: {
-        "topo-bot": { targetId: "proj-header", rx: 0.36, ry: 0.5 },
-      },
-    },
-    {
-      delayMs: 440,
-      label: "Deploying 4 CCNA & topology cards...",
-      targets: ["proj-0", "proj-1", "proj-2", "proj-3"],
-      assignments: {
-        "net-agent": { targetId: "proj-0", rx: 0.45, ry: 0.45 },
-        "hw-diag": { targetId: "proj-1", rx: 0.52, ry: 0.45 },
-        "topo-bot": { targetId: "proj-2", rx: 0.48, ry: 0.45 },
-        "cable-ops": { targetId: "proj-3", rx: 0.55, ry: 0.45 },
-      },
-    },
-  ],
-  faq: [
-    {
-      delayMs: 80,
-      label: "Assembling FAQ accordion...",
-      targets: ["faq-header", "faq-list"],
-      assignments: {
-        "net-agent": { targetId: "faq-header", rx: 0.45, ry: 0.45 },
-        "hw-diag": { targetId: "faq-list", rx: 0.5, ry: 0.38 },
-      },
-    },
-  ],
-  contact: [
-    {
-      delayMs: 80,
-      label: "Finishing direct dispatch card...",
-      targets: ["contact-card"],
-      assignments: {
-        "net-agent": { targetId: "contact-card", rx: 0.32, ry: 0.45 },
-        "cable-ops": { targetId: "contact-card", rx: 0.78, ry: 0.48 },
-      },
-    },
-  ],
+const TARGET_LABELS: Record<string, string> = {
+  navbar: "navigation bar",
+  hero: "hero headline",
+  "cap-0": "Cisco Switching spec",
+  "cap-1": "Routing & HSRP spec",
+  "cap-2": "Wireless Radio spec",
+  "cap-3": "Structured Cabling spec",
+  "cap-4": "Desktop Repair spec",
+  "cap-5": "UPS Power spec",
+  "cap-6": "Printers spec",
+  "cap-7": "ACL Defense spec",
+  "endpoint-bar": "contact endpoint bar",
+  "lab-header": "infrastructure lab",
+  "lab-topology": "HSRP topology canvas",
+  "lab-inspector": "node config inspector",
+  "exp-header": "field experience",
+  "exp-0": "Tosett NYSC role",
+  "exp-1": "Edkints instructor role",
+  "exp-2": "Hoffenheim internship",
+  "exp-3": "Babcock University B.Sc.",
+  certifications: "verified certifications",
+  "proj-header": "networking labs",
+  "proj-0": "Cisco Defense Topology",
+  "proj-1": "CCNA Interactive Hub",
+  "proj-2": "CCNA Curriculum Compiler",
+  "proj-3": "CCNA Studio",
+  "faq-header": "FAQ section",
+  "faq-list": "FAQ accordion",
+  "contact-card": "direct dispatch card",
 };
-
-const ALL_TARGETS = Object.values(SECTION_WAVES).flatMap((waves) =>
-  waves.flatMap((w) => w.targets)
-);
 
 export default function App() {
   const prefersReducedMotion =
@@ -185,103 +91,137 @@ export default function App() {
   const [activeTargets, setActiveTargets] = useState<Set<string>>(() => new Set());
   const [assignments, setAssignments] = useState<AgentAssignments>({});
   const [statusText, setStatusText] = useState<string>(
-    prefersReducedMotion ? "Canvas verified · 0% loss" : "Scaffolding canvas..."
+    prefersReducedMotion ? "Canvas verified · 0% loss" : "Scaffolding visible blocks..."
   );
-  const [isBusy, setIsBusy] = useState<boolean>(!prefersReducedMotion);
+  const [isBusy, setIsBusy] = useState<boolean>(false);
   const [cursorsEnabled, setCursorsEnabled] = useState(true);
   const [runKey, setRunKey] = useState(0);
 
-  const triggeredSectionsRef = useRef<Set<SectionKey>>(new Set());
+  const builtRef = useRef<Set<string>>(
+    prefersReducedMotion ? new Set(ALL_TARGETS) : new Set()
+  );
+  const visibleTargetsRef = useRef<Set<string>>(new Set());
+  const isRunningBatchRef = useRef<boolean>(false);
   const timersRef = useRef<number[]>([]);
 
   const clearPendingTimers = useCallback(() => {
     timersRef.current.forEach((id) => window.clearTimeout(id));
     timersRef.current = [];
+    isRunningBatchRef.current = false;
   }, []);
 
-  const triggerSectionBuild = useCallback((section: SectionKey) => {
-    if (triggeredSectionsRef.current.has(section)) return;
-    triggeredSectionsRef.current.add(section);
+  const scheduleNextBatch = useCallback(() => {
+    if (isRunningBatchRef.current) return;
 
-    const waves = SECTION_WAVES[section];
-    setIsBusy(true);
+    // Pick up to 4 unbuilt blocks that are currently inside the user's viewport
+    const batch: string[] = [];
+    for (const id of ALL_TARGETS) {
+      if (visibleTargetsRef.current.has(id) && !builtRef.current.has(id)) {
+        batch.push(id);
+        if (batch.length >= AGENTS.length) break;
+      }
+    }
 
-    waves.forEach((wave) => {
-      const startId = window.setTimeout(() => {
-        setStatusText(wave.label);
-        setAssignments(wave.assignments);
-        setActiveTargets(new Set(wave.targets));
-      }, wave.delayMs);
-
-      const lockId = window.setTimeout(() => {
-        setBuiltTargets((prev) => {
-          const next = new Set(prev);
-          wave.targets.forEach((t) => next.add(t));
-          return next;
-        });
-      }, wave.delayMs + 240);
-
-      timersRef.current.push(startId, lockId);
-    });
-
-    const lastDelay = waves[waves.length - 1]?.delayMs ?? 0;
-    const settleId = window.setTimeout(() => {
+    if (batch.length === 0) {
       setActiveTargets(new Set());
       setAssignments({});
       setIsBusy(false);
-      setBuiltTargets((prev) => {
-        if (prev.size >= ALL_TARGETS.length) {
-          setStatusText("Canvas verified · 0% loss");
-        } else {
-          setStatusText("Scroll to build remaining sections");
-        }
-        return prev;
-      });
-    }, lastDelay + 560);
+      if (builtRef.current.size >= ALL_TARGETS.length) {
+        setStatusText("Canvas verified · 0% loss");
+      } else {
+        setStatusText("Scroll down to build next blocks");
+      }
+      return;
+    }
 
-    timersRef.current.push(settleId);
+    isRunningBatchRef.current = true;
+    setIsBusy(true);
+
+    const nextAssignments: AgentAssignments = {};
+    batch.forEach((targetId, idx) => {
+      const agent = AGENTS[idx];
+      nextAssignments[agent.id] = {
+        targetId,
+        rx: 0.42 + (idx % 2) * 0.14,
+        ry: 0.46 + Math.floor(idx / 2) * 0.08,
+      };
+    });
+
+    const firstLabel = TARGET_LABELS[batch[0]] ?? batch[0];
+    setStatusText(
+      batch.length === 1
+        ? `Building ${firstLabel}...`
+        : `Building ${firstLabel} +${batch.length - 1}...`
+    );
+    setAssignments(nextAssignments);
+    setActiveTargets(new Set(batch));
+
+    const lockTimer = window.setTimeout(() => {
+      batch.forEach((id) => builtRef.current.add(id));
+      setBuiltTargets(new Set(builtRef.current));
+    }, 360);
+
+    const nextTimer = window.setTimeout(() => {
+      isRunningBatchRef.current = false;
+      setActiveTargets(new Set());
+      scheduleNextBatch();
+    }, 640);
+
+    timersRef.current.push(lockTimer, nextTimer);
   }, []);
 
-  // Kick off the top-of-page build on initial mount or replay
+  // Observe every individual [data-agent-target] element so nothing builds off-screen
   useEffect(() => {
     if (prefersReducedMotion && runKey === 0) return;
 
-    triggeredSectionsRef.current = new Set();
+    visibleTargetsRef.current = new Set();
     clearPendingTimers();
-    triggerSectionBuild("top");
 
-    return () => {
-      clearPendingTimers();
-    };
-  }, [runKey, prefersReducedMotion, clearPendingTimers, triggerSectionBuild]);
-
-  // Observe every lower section so tiny cursors visibly build each one as you scroll to it
-  useEffect(() => {
-    const sections = document.querySelectorAll<HTMLElement>("[data-agent-section]");
-    if (!sections.length) return;
+    const elements = document.querySelectorAll<HTMLElement>("[data-agent-target]");
+    if (!elements.length) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
+        let sawNewVisible = false;
         entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const key = entry.target.getAttribute("data-agent-section") as SectionKey | null;
-          if (key && SECTION_WAVES[key]) {
-            triggerSectionBuild(key);
+          const id = entry.target.getAttribute("data-agent-target");
+          if (!id) return;
+          if (entry.isIntersecting) {
+            visibleTargetsRef.current.add(id);
+            if (!builtRef.current.has(id)) {
+              sawNewVisible = true;
+            }
+          } else {
+            visibleTargetsRef.current.delete(id);
           }
         });
+        if (sawNewVisible) {
+          scheduleNextBatch();
+        }
       },
-      { threshold: 0.14 }
+      {
+        rootMargin: "0px 0px -8% 0px",
+        threshold: 0.2,
+      }
     );
 
-    sections.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [runKey, triggerSectionBuild]);
+    elements.forEach((el) => observer.observe(el));
+
+    // Kick off initial viewport scan right after mount
+    const initTimer = window.setTimeout(() => {
+      scheduleNextBatch();
+    }, 150);
+    timersRef.current.push(initTimer);
+
+    return () => {
+      observer.disconnect();
+      clearPendingTimers();
+    };
+  }, [runKey, prefersReducedMotion, clearPendingTimers, scheduleNextBatch]);
 
   const handleSkipAll = useCallback(() => {
     clearPendingTimers();
-    (Object.keys(SECTION_WAVES) as SectionKey[]).forEach((k) =>
-      triggeredSectionsRef.current.add(k)
-    );
+    builtRef.current = new Set(ALL_TARGETS);
     setBuiltTargets(new Set(ALL_TARGETS));
     setActiveTargets(new Set());
     setAssignments({});
@@ -293,11 +233,12 @@ export default function App() {
     clearPendingTimers();
     window.scrollTo({ top: 0, behavior: "smooth" });
     setCursorsEnabled(true);
+    builtRef.current = new Set();
     setBuiltTargets(new Set());
     setActiveTargets(new Set());
     setAssignments({});
-    setStatusText("Scaffolding canvas...");
-    setIsBusy(true);
+    setStatusText("Scaffolding visible blocks...");
+    setIsBusy(false);
     setRunKey((k) => k + 1);
   }, [clearPendingTimers]);
 
