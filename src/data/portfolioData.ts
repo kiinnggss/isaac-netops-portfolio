@@ -482,6 +482,21 @@ export const CERTIFICATIONS = [
 
 export const NETWORK_PROJECTS: ProjectItem[] = [
   {
+    id: "ccna-workbench",
+    title: "CCNA Workbench — Cisco Packet Tracer & 200-301 v1.1 Academy",
+    category: "Browser Packet Tracer · CCNA 200-301 v1.1 PWA",
+    summary:
+      "Offline-first CCNA 200-301 v1.1 academic platform fused with a full browser-native Cisco Packet Tracer simulator: 31 Cisco routers, switches, wireless APs, firewalls, PCs, printers, and servers, 10 cable types, Desktop/CLI/Services windows, and 7-layer OSI Simulation Mode.",
+    metrics: [
+      { label: "Hardware Catalog", value: "31 Devices" },
+      { label: "Cable Media", value: "10 Types" },
+      { label: "Guided Labs", value: "9 + Sandbox" },
+    ],
+    tags: ["Cisco Packet Tracer", "IOS CLI", "OSI Simulation", "VLAN / STP v1.1", "OSPF", "Offline PWA"],
+    codeUrl: "https://github.com/kiinnggss/ccna-workbench",
+    demoUrl: "https://kiinnggss.github.io/ccna-workbench/",
+  },
+  {
     id: "cisco-topology",
     title: "Enterprise Cisco Network & Defense Topology",
     category: "Cisco Packet Tracer · CCNA 200-301",

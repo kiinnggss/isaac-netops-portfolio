@@ -159,7 +159,7 @@ export default function ExperienceAndProjects({
                 className="bg-black"
               >
                 <a
-                  href={project.codeUrl}
+                  href={project.demoUrl ?? project.codeUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="framer-cell group flex h-full flex-col justify-between p-6 sm:p-8"
