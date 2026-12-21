@@ -237,10 +237,7 @@ export default function AgenticBuildLayer({
         <div className="flex items-center gap-2.5 rounded-full border border-[#E05A2B]/35 bg-black/92 px-3 py-1.5 text-[11px] backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.9)]">
           <span className="relative flex h-1.5 w-1.5">
             {isBusy || !allBuilt ? (
-              <>
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E05A2B] opacity-75" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#E05A2B]" />
-              </>
+              <span className="inline-flex h-1.5 w-1.5 rounded-full bg-[#E05A2B]" />
             ) : (
               <span className="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
             )}

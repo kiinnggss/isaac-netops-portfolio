@@ -340,21 +340,32 @@ export default function App() {
             className="max-w-3xl rounded-2xl p-1"
           >
             <div>
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#E05A2B]/35 bg-[#140905] px-3 py-1 font-mono-tech text-[11px] text-neutral-200">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#E05A2B]" />
-                <span>
-                  {PROFILE.role} · {PROFILE.location}
-                </span>
-              </div>
-
-              <h1 className="font-display text-4xl font-semibold leading-[1.05] text-white sm:text-[54px]">
+              <h1
+                className="font-display font-semibold leading-[1.05] text-white"
+                style={{ fontSize: "clamp(2.25rem, 4.8vw, 3.375rem)" }}
+              >
                 Hardware, switching, and{" "}
                 <span className="text-[#E05A2B]">resilient networks</span>
               </h1>
 
-              <p className="mt-5 max-w-2xl text-[16px] leading-relaxed text-neutral-400 sm:text-[18px]">
-                I am {PROFILE.name}. I diagnose and repair endpoints, crimp structured cabling, commission Cisco switches and wireless radios, and design fault-tolerant VLAN topologies.
+              <p className="mt-5 max-w-[64ch] text-[16px] leading-relaxed text-neutral-400 sm:text-[18px]">
+                I am {PROFILE.name}, {PROFILE.role} in {PROFILE.location}. I diagnose and repair endpoints, crimp structured cabling, commission Cisco switches and wireless radios, and design fault-tolerant VLAN topologies.
               </p>
+
+              <div className="mt-7 flex flex-wrap items-center gap-4">
+                <a
+                  href="#contact"
+                  className="btn-orange inline-flex items-center rounded-lg px-5 py-3 text-sm font-semibold"
+                >
+                  Book a network audit
+                </a>
+                <a
+                  href="#lab"
+                  className="inline-flex items-center px-2 py-2 text-sm font-medium text-neutral-300 transition-colors hover:text-white hover:underline underline-offset-4"
+                >
+                  Inspect Cisco lab
+                </a>
+              </div>
             </div>
           </AgentBlock>
         </section>

@@ -110,14 +110,12 @@ export default function CapabilityGrid({
                   transition={{ duration: 0.28 }}
                   className="flex h-full flex-col justify-between"
                 >
-                  {/* Rounded app-style icon tile with distinct per-capability color */}
-                  <div
-                    className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/12 bg-[#0c0c0c] transition-transform duration-200 group-hover:scale-[1.04]"
-                    style={{
-                      boxShadow: `inset 0 1px 0 0 rgba(255,255,255,0.08), 0 0 24px -10px ${cap.accent}`,
-                    }}
-                  >
+                  {/* Clean inline icon mark without decorative squircle box */}
+                  <div className="flex items-center justify-between">
                     <CapabilityIcon icon={cap.icon} color={cap.accent} />
+                    <span className="font-mono-tech text-[10px] uppercase tracking-wider text-neutral-500">
+                      Spec
+                    </span>
                   </div>
 
                   {/* Muted title + action CTA */}
@@ -180,12 +178,15 @@ export default function CapabilityGrid({
             onClick={() => setSelected(null)}
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.97, y: 8 }}
+              role="dialog"
+              aria-modal="true"
+              aria-label={selected.title}
+              initial={{ opacity: 0, scale: 0.95, y: 6 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.97, y: 8 }}
-              transition={{ duration: 0.18 }}
+              exit={{ opacity: 0, scale: 0.95, y: 6 }}
+              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-xl rounded-2xl border border-[#E05A2B]/35 bg-[#080808] p-6 shadow-2xl"
+              className="w-full max-w-xl rounded-[28px] border border-[#E05A2B]/35 bg-[#080808] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_24px_48px_rgba(0,0,0,0.8)]"
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-center gap-3">
